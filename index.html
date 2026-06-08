@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Adriele Almeida | Fluxos, Critérios e Prompts</title>
+  <meta name="description" content="Site técnico consolidando o sistema de fluxos, logística, critérios e prompts construídos por Adriele Almeida para Instagram para Negócios, conteúdo, design editorial, agentes e ferramentas." />
+  <style>
+    :root{
+      --bg:#f5efe6;
+      --paper:#fffaf2;
+      --paper-2:#efe3d4;
+      --brown:#2e1f18;
+      --brown-2:#5a3b2d;
+      --brown-3:#8a674e;
+      --gold:#b8945d;
+      --line:#d7c4ad;
+      --muted:#6f5b4a;
+      --navy:#0d2843;
+      --green:#00c46a;
+      --black:#11100f;
+      --shadow:0 20px 60px rgba(46,31,24,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(184,148,93,.24), transparent 30%),
+        radial-gradient(circle at 86% 10%, rgba(90,59,45,.12), transparent 28%),
+        linear-gradient(180deg, #f8f1e7 0%, #f3ebdf 42%, #eee1d2 100%);
+      color:var(--brown);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height:1.58;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1180px, calc(100% - 40px));margin:0 auto}
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(18px);
+      background:rgba(245,239,230,.82);
+      border-bottom:1px solid rgba(215,196,173,.8);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+    .mark{
+      width:36px;height:36px;border-radius:50%;
+      border:1px solid var(--gold);
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, #fff6e8, #dcc4a4);
+      box-shadow:0 8px 24px rgba(184,148,93,.22);
+      font-family:Georgia, serif;
+    }
+    .nav-links{display:flex;gap:18px;font-size:.88rem;color:var(--brown-2);white-space:nowrap;overflow:auto;max-width:78vw}
+    .nav-links a{padding:8px 0;border-bottom:1px solid transparent}
+    .nav-links a:hover{border-color:var(--gold)}
+    .hero{padding:86px 0 60px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}
+    .eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-weight:800;margin:0 0 18px}
+    h1,h2,h3{font-family:Georgia, "Times New Roman", serif;line-height:1.04;margin:0;color:var(--brown)}
+    h1{font-size:clamp(3.2rem, 8vw, 7.6rem);letter-spacing:-.06em;max-width:960px}
+    h2{font-size:clamp(2rem, 4vw, 4rem);letter-spacing:-.045em;margin-bottom:20px}
+    h3{font-size:1.55rem;letter-spacing:-.025em;margin-bottom:10px}
+    .lead{font-size:clamp(1.02rem, 1.7vw, 1.28rem);color:var(--brown-2);max-width:760px;margin:26px 0 32px}
+    .hero-card{
+      background:linear-gradient(155deg, rgba(255,250,242,.96), rgba(239,227,212,.82));
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:34px;
+      box-shadow:var(--shadow);
+      min-height:480px;
+      position:relative;overflow:hidden;
+    }
+    .hero-card::after{
+      content:"";position:absolute;right:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;
+      border:1px solid rgba(184,148,93,.5);
+      box-shadow:inset 0 0 0 40px rgba(184,148,93,.06);
+    }
+    .hero-card .big{font-family:Georgia,serif;font-size:5rem;letter-spacing:-.06em;line-height:.9;color:var(--gold)}
+    .hero-card p{position:relative;z-index:2;color:var(--brown-2)}
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;background:rgba(255,250,242,.6);font-size:.85rem;color:var(--brown-2)}
+    .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .btn{border:1px solid var(--brown);background:var(--brown);color:#fffaf2;border-radius:999px;padding:13px 18px;font-weight:700;font-size:.92rem;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--brown)}
+    section{padding:74px 0;border-top:1px solid rgba(215,196,173,.72)}
+    .section-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;margin-bottom:28px}
+    .section-head p{margin:0;color:var(--muted);font-size:1rem}
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{
+      background:rgba(255,250,242,.72);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:0 12px 36px rgba(46,31,24,.06);
+    }
+    .card.compact{padding:18px}
+    .card p{margin:8px 0 0;color:var(--muted)}
+    .kicker{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:9px}
+    .timeline{position:relative;display:grid;gap:14px;margin-top:16px}
+    .step{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start;background:rgba(255,250,242,.74);border:1px solid var(--line);border-radius:24px;padding:18px}
+    .num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:#fffaf2;font-weight:800;font-family:Georgia,serif;font-size:1.4rem}
+    .step h3{font-family:Inter, sans-serif;font-size:1.03rem;letter-spacing:0;margin:3px 0 4px}
+    .step p{margin:0;color:var(--muted)}
+    .flow-board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+    .flow-card{background:var(--brown);color:#fffaf2;border-radius:24px;padding:22px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
+    .flow-card:nth-child(2){background:#463026}.flow-card:nth-child(3){background:#6e4d3b}.flow-card:nth-child(4){background:#8c6748}
+    .flow-card h3{color:#fffaf2;font-family:Georgia,serif;font-size:1.55rem}
+    .flow-card p{color:#f7eadb;margin:12px 0 0;font-size:.92rem}
+    .tag{display:inline-block;border:1px solid rgba(255,250,242,.36);border-radius:999px;padding:6px 10px;font-size:.75rem;color:#fff3e3;margin-top:16px}
+    .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+    .rule{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:rgba(255,250,242,.64);border-radius:18px;padding:15px}
+    .dot{width:10px;height:10px;background:var(--gold);border-radius:50%;margin-top:8px;flex:0 0 10px}
+    .table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:rgba(255,250,242,.72)}
+    .table th,.table td{padding:16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .table th{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);background:rgba(239,227,212,.8)}
+    .table tr:last-child td{border-bottom:0}
+    .table td{color:var(--muted)}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
+    .tab{border:1px solid var(--line);background:rgba(255,250,242,.76);color:var(--brown-2);border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:.86rem}
+    .tab.active{background:var(--brown);color:#fffaf2;border-color:var(--brown)}
+    .tab-panel{display:none}.tab-panel.active{display:block}
+    .prompt-card{position:relative;background:#201712;color:#f7eadb;border-radius:22px;padding:22px;border:1px solid rgba(184,148,93,.35);box-shadow:var(--shadow);margin-bottom:16px}
+    .prompt-card h3{color:#fffaf2;font-family:Inter, sans-serif;font-size:1rem;letter-spacing:0;margin-bottom:12px;padding-right:90px}
+    pre{white-space:pre-wrap;margin:0;font-family:"SFMono-Regular", Consolas, monospace;font-size:.88rem;line-height:1.55;color:#f7eadb}
+    .copy{position:absolute;right:16px;top:16px;border:1px solid rgba(255,250,242,.24);background:rgba(255,250,242,.08);color:#fffaf2;border-radius:999px;padding:8px 10px;cursor:pointer;font-size:.78rem}
+    .client-card{min-height:255px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .client-card::after{content:"";position:absolute;right:-55px;bottom:-55px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(184,148,93,.32)}
+    .color-row{display:flex;gap:8px;margin-top:18px}.sw{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+    .checklist{columns:2;column-gap:30px;margin-top:10px}
+    .checklist label{display:block;break-inside:avoid;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:rgba(255,250,242,.58);color:var(--muted)}
+    .checklist input{margin-right:8px;accent-color:var(--brown)}
+    .footer{padding:42px 0;color:var(--muted);font-size:.9rem}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+    .note{border-left:3px solid var(--gold);padding:14px 18px;background:rgba(255,250,242,.7);border-radius:0 16px 16px 0;color:var(--brown-2)}
+    .source-list{font-size:.86rem;color:var(--muted)}
+    @media(max-width:920px){
+      .hero-grid,.section-head,.grid.cols-3,.grid.cols-2,.flow-board,.rules,.footer-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .hero-card{min-height:auto}.flow-card{min-height:auto}.checklist{columns:1}
+      h1{font-size:3.4rem}.step{grid-template-columns:52px 1fr}.num{width:42px;height:42px;font-size:1.1rem}
+      .table{display:block;overflow-x:auto}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="mark">A</span><span>Sistema Adriele Almeida</span></a>
+      <div class="nav-links">
+        <a href="#mapa">Mapa</a>
+        <a href="#fluxo">Fluxos</a>
+        <a href="#logistica">Logística</a>
+        <a href="#criterios">Critérios</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#checklist">Checklist</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Consolidação técnica • Data-base 31/05/2026</p>
+        <h1>O sistema por trás do que foi construído.</h1>
+        <p class="lead">Um site-documento para registrar o fluxo, a logística, os critérios, os padrões visuais e os prompts operacionais criados para transformar estratégia, conteúdo, design editorial, agentes e ferramentas em uma operação digital funcional.</p>
+        <div class="cta-row">
+          <a class="btn" href="#fluxo">Ver fluxo mestre</a>
+          <a class="btn secondary" href="#prompts">Copiar prompts</a>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Instagram para Negócios</span>
+          <span class="pill">Design editorial premium</span>
+          <span class="pill">Agentes de Inteligência Artificial</span>
+          <span class="pill">Canva + Grok + Notion + NotebookLM</span>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="big">01</div>
+        <h3>Ideia central</h3>
+        <p>O trabalho não parte de peças soltas. Parte de uma arquitetura: diagnóstico, posicionamento, narrativa, visual, ferramenta, treinamento, manutenção e continuidade.</p>
+        <div class="pill-row">
+          <span class="pill">Diagnóstico</span>
+          <span class="pill">Estratégia</span>
+          <span class="pill">Conteúdo</span>
+          <span class="pill">Identidade visual</span>
+          <span class="pill">Ferramentas</span>
+          <span class="pill">Treinamento</span>
+          <span class="pill">Acompanhamento</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <section id="mapa">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Mapa do sistema</p>
+          <h2>Do caos à estrutura reaproveitável.</h2>
+        </div>
+        <p>O ecossistema construído organiza presença digital como operação: leitura estratégica, decisão editorial, produção visual, comandos para ferramentas, padronização de entrega e autonomia do cliente.</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card"><div class="kicker">Camada 01</div><h3>Estratégia</h3><p>Leitura de mercado, público, nicho, promessa, diferenciação, bio, posicionamento e direção comercial.</p></article>
+        <article class="card"><div class="kicker">Camada 02</div><h3>Conteúdo</h3><p>Carrosséis, legendas, roteiros, textos de autoridade, materiais educativos, chamadas para direct e narrativas de posicionamento.</p></article>
+        <article class="card"><div class="kicker">Camada 03</div><h3>Design editorial</h3><p>Capas, miolos, banners, anúncios, materiais institucionais e templates editáveis em Canva com padrão visual consistente.</p></article>
+        <article class="card"><div class="kicker">Camada 04</div><h3>Agentes</h3><p>Robôs treinados por cliente, com contexto de marca, tom de voz, regras de conteúdo, público, oferta, restrições e fluxo de execução.</p></article>
+        <article class="card"><div class="kicker">Camada 05</div><h3>Ferramentas</h3><p>Geradores, interfaces simples, aplicativos em HTML/React, páginas interativas, ferramentas de laudo e sistemas para PDF.</p></article>
+        <article class="card"><div class="kicker">Camada 06</div><h3>Treinamento</h3><p>Transferência de operação: uso dos agentes, edição dos templates, programação de postagens, leitura de métricas e manutenção.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fluxo">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Fluxo mestre</p>
+          <h2>A lógica completa da entrega.</h2>
+        </div>
+        <p>O método se apoia em uma sequência objetiva: primeiro clareza, depois estrutura, depois produção, depois autonomia. A entrega deixa de ser post avulso e vira sistema de posicionamento.</p>
+      </div>
+      <div class="timeline">
+        <div class="step"><div class="num">0</div><div><h3>Reunião e coleta</h3><p>Entendimento macro e micro do negócio, objetivos, público, histórico, oferta, restrições e materiais disponíveis.</p></div></div>
+        <div class="step"><div class="num">1</div><div><h3>Diagnóstico estratégico</h3><p>Leitura de perfil, bio, destaques, grid, clareza de posicionamento, audiência, conteúdo, estética, funil perceptivo e pontos de perda.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h3>Estratégia e posicionamento</h3><p>Definição de nicho, promessa, linguagem, pilares editoriais, função comercial do perfil e direção de conteúdo.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h3>Setup da conta</h3><p>Ajustes em bio, destaques, organização do perfil, link, apresentação, palavras-chave e estrutura inicial de percepção.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h3>Design editorial</h3><p>Criação do padrão visual: capa, miolo, CTA, templates editáveis, hierarquia, paleta, tipografia e estilo por marca.</p></div></div>
+        <div class="step"><div class="num">5</div><div><h3>Agentes e prompts</h3><p>Construção de comandos, robôs e fluxos para pesquisa, diagnóstico, conteúdo, imagens, legendas, laudos e manutenção.</p></div></div>
+        <div class="step"><div class="num">6</div><div><h3>Ferramentas e bibliotecas</h3><p>Organização de imagens, modelos, arquivos, bancos visuais, ferramentas em HTML/React, Canva e documentos de suporte.</p></div></div>
+        <div class="step"><div class="num">7</div><div><h3>Treinamento e manutenção</h3><p>Entrega do passo a passo, uso dos materiais, edição de artes, programação de posts, leitura de métricas e continuidade.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sistema-conteudo">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Sistema de conteúdo</p>
+          <h2>Quatro fluxos operacionais.</h2>
+        </div>
+        <p>O projeto de conteúdo funciona em motores sequenciais. A transferência de um fluxo para o outro é manual, mantendo controle de qualidade e evitando que a ferramenta decida sozinha o que deve ser preservado.</p>
+      </div>
+      <div class="flow-board">
+        <article class="flow-card"><div><h3>Fluxo 01</h3><p>Extrai conteúdo de links, PDFs, prints, notícias e materiais brutos. Entrega diagnóstico breve com quantidade, função e temas possíveis.</p></div><span class="tag">Extração estratégica</span></article>
+        <article class="flow-card"><div><h3>Fluxo 02</h3><p>Transforma o material extraído em narrativa autêntica. Distribui os slides com títulos, textos, função e progressão lógica.</p></div><span class="tag">Texto + carrossel</span></article>
+        <article class="flow-card"><div><h3>Fluxo 03</h3><p>Gera os prompts dos criativos para Grok ou ferramenta visual. Cada prompt vem identificado por slide e pronto para copiar.</p></div><span class="tag">Criativos</span></article>
+        <article class="flow-card"><div><h3>Fluxo 04</h3><p>Cria legendas semânticas, com diagramação, clareza, contexto, valor, posicionamento e CTA compatível.</p></div><span class="tag">Legenda semântica</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="logistica">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Logística</p>
+          <h2>Como a operação roda.</h2>
+        </div>
+        <p>O sistema foi desenhado para reduzir explicação repetida. Cada projeto concentra documentos, referências, agentes, prompts, bancos visuais e chats por função.</p>
+      </div>
+      <table class="table">
+        <thead><tr><th>Etapa</th><th>Entrada</th><th>Processamento</th><th>Saída</th></tr></thead>
+        <tbody>
+          <tr><td>Pesquisa</td><td>Links, notícias, PDFs, prints, referências</td><td>Leitura crítica, recorte atual, filtro por relevância e aderência à marca</td><td>Temas, ângulos, repertório e base estratégica</td></tr>
+          <tr><td>Diagnóstico</td><td>Perfil, briefing, prints, métricas e histórico</td><td>Identificação de falhas, lacunas, desalinhamentos e prioridades</td><td>Plano de correção e direção de posicionamento</td></tr>
+          <tr><td>Conteúdo</td><td>Material bruto e objetivo de comunicação</td><td>Extração, narrativa, distribuição de slides e escrita objetiva</td><td>Carrosséis, legendas, roteiros e textos de autoridade</td></tr>
+          <tr><td>Design</td><td>Fotos, produtos, paleta, logo, referências e padrão aprovado</td><td>Direção visual, hierarquia, composição, fidelidade e refinamento</td><td>Capas, banners, posts, anúncios e templates Canva</td></tr>
+          <tr><td>Agentes</td><td>Contexto da marca, regras e limites</td><td>Configuração de papel, tom, formato de saída, restrições e comandos</td><td>Robôs de execução para cliente, conteúdo, imagem, análise e manutenção</td></tr>
+          <tr><td>Treinamento</td><td>Materiais finais e ferramentas</td><td>Demonstração prática, passo a passo e critérios de uso</td><td>Cliente ou equipe com autonomia operacional</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="criterios">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Critérios</p>
+          <h2>O que aprova ou reprova uma entrega.</h2>
+        </div>
+        <p>Os critérios funcionam como trava de qualidade. O padrão não aceita peça genérica, pesquisa fraca, estética sem intenção, produto distorcido ou texto sem função comercial.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><span class="dot"></span><div><strong>Clareza antes de volume.</strong><br>Não produzir por quantidade. Produzir com direção, função e prioridade.</div></div>
+        <div class="rule"><span class="dot"></span><div><strong>Posicionamento antes de estética.</strong><br>O visual precisa sustentar autoridade, não apenas parecer bonito.</div></div>
+        <div class="rule"><span class="dot"></span><div><strong>Estratégia antes de tendência.</strong><br>Tendência só entra quando sustenta negócio, contexto ou percepção de valor.</div></div>
+        <div class="rule"><span class="dot"></span><div><strong>Fidelidade visual.</strong><br>Logo, produto, rosto, cor, proporção, embalagem e textura devem ser preservados.</div></div>
+        <div class="rule"><span class="dot"></span><div><strong>Texto com função.</strong><br>Cada frase precisa posicionar, educar, gerar confiança, conduzir ou vender sem apelo vazio.</div></div>
+        <div class="rule"><span class="dot"></span><div><strong>Saída pronta para uso.</strong><br>Entregar em formato copiável, editável, aplicável e com critério operacional.</div></div>
+        <div class="rule"><span class="dot"></span><div><strong>Atualização obrigatória.</strong><br>Em temas atuais, pesquisar com recorte temporal e evitar base antiga sem sinalização.</div></div>
+        <div class="rule"><span class="dot"></span><div><strong>Correção por refinamento.</strong><br>Contexto → referência → execução → avaliação → correção → padrão travado.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carrossel">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Carrossel estratégico</p>
+          <h2>Regra de construção dos slides.</h2>
+        </div>
+        <p>Slide significa imagem. Cada slide é uma unidade visual única. A capa prende, o miolo explica, a tensão progride e o CTA fecha com ação ou reflexão.</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card"><div class="kicker">Formato</div><h3>1080×1440 px</h3><p>Proporção vertical para carrossel. Cada imagem deve ser independente, sem colagem e sem numeração.</p></article>
+        <article class="card"><div class="kicker">Capa</div><h3>3 a 10 palavras</h3><p>Até 60 caracteres. Deve ter ideia forte, quebra de percepção e hierarquia visual dominante.</p></article>
+        <article class="card"><div class="kicker">Miolo</div><h3>100 a 300 caracteres</h3><p>Texto curto, progressivo, didático, com títulos à esquerda e base visual fixa.</p></article>
+        <article class="card"><div class="kicker">CTA</div><h3>Até 120 caracteres</h3><p>Fechamento com ação natural: salvar, compartilhar, comentar, chamar no direct ou refletir.</p></article>
+        <article class="card"><div class="kicker">Visual</div><h3>Editorial premium</h3><p>Tipografia serifada para títulos, fonte corporativa para textos, respiro, alinhamento e sofisticação.</p></article>
+        <article class="card"><div class="kicker">Narrativa</div><h3>Zeigarnik</h3><p>Uma página abre a próxima. Tensão progressiva, clareza didática e conclusão estratégica.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prompts">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Biblioteca operacional</p>
+          <h2>Prompts-base prontos para copiar.</h2>
+        </div>
+        <p>Os prompts abaixo são modelos estruturais. Eles condensam o padrão de comando: contexto, objetivo, tarefa, formato, critérios, restrições e saída.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="p1">Fluxos de conteúdo</button>
+        <button class="tab" data-tab="p2">Imagem e design</button>
+        <button class="tab" data-tab="p3">Clientes e projetos</button>
+        <button class="tab" data-tab="p4">Laudos e ferramentas</button>
+      </div>
+
+      <div class="tab-panel active" id="p1">
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt-matriz de qualquer agente</h3><pre>Atue com base no seguinte sistema operacional:
+
+Contexto:
+[Descreva a marca, negócio, público, oferta, tom de voz, objetivo e material disponível.]
+
+Objetivo:
+[Explique o que precisa ser construído e qual resultado prático deve gerar.]
+
+Tarefa:
+[Defina exatamente o que deve ser feito.]
+
+Formato de saída:
+[Informe estrutura, tópicos, blocos, tabela, código Notion, quantidade, ordem e padrão de entrega.]
+
+Critérios:
+Clareza, função comercial, coerência com posicionamento, linguagem direta, visual premium, fidelidade ao material enviado e saída pronta para uso.
+
+Restrições:
+Não inventar informações.
+Não alterar palavras quando o comando pedir fidelidade.
+Não usar linguagem genérica.
+Não criar sugestão fora do contexto.
+Não aprofundar sem solicitação.
+
+Execute somente o que foi pedido.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Fluxo 01 — Extração estratégica</h3><pre>Fluxo 01
+
+Leia o material enviado e extraia possibilidades estratégicas de conteúdo.
+
+Tipos de entrada possíveis:
+Links, PDFs, prints, notícias, relatórios, transcrições, pesquisas, documentos brutos ou referências.
+
+Processo:
+1. Identifique os principais temas.
+2. Separe o que pode virar carrossel, legenda, roteiro, texto de autoridade ou conteúdo educativo.
+3. Classifique cada ideia por função: educativo, autoridade, conexão, venda, posicionamento, polêmico ou diagnóstico.
+4. Entregue um breve diagnóstico do que dá para construir.
+5. Pergunte se pode avançar antes de desenvolver tudo.
+
+Formato:
+Tema:
+Objetivo:
+Formato sugerido:
+Por que esse conteúdo faz sentido:
+Quantidade estimada de slides, quando for carrossel:
+
+Restrições:
+Seja direto.
+Não invente dados.
+Não use fonte antiga em tema atual sem avisar.
+Não entregue textão.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Fluxo 02 — Narrativa e distribuição de carrossel</h3><pre>Fluxo 02
+
+Transforme o material aprovado em texto com narrativa autêntica e distribuição de slides.
+
+Regras:
+Slide significa imagem.
+Cada slide deve ter função clara.
+A capa deve prender.
+O miolo deve explicar com progressão.
+O fechamento deve conduzir para ação ou reflexão.
+
+Formato:
+“Carrossel X” — [Função]
+Objetivo:
+Quantidade de slides:
+
+Slide 01 — Capa
+Título:
+Subtítulo:
+
+Slide 02
+Frase de destaque:
+Texto:
+
+Slide 03
+Frase de destaque:
+Texto:
+
+Continue até o último slide.
+
+Slide final — CTA
+Título:
+Subtítulo:
+
+Critérios:
+Capa com 3 a 10 palavras e até 60 caracteres.
+Slides de conteúdo com 100 a 300 caracteres.
+CTA final com até 120 caracteres.
+Sem numeração visual.
+Sem siglas desnecessárias.
+Sem linguagem genérica.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Fluxo 04 — Legenda semântica</h3><pre>Fluxo 04
+
+Crie uma legenda semântica para o conteúdo enviado.
+
+Estrutura:
+1. Frase de abertura conceitual ou semântica.
+2. Contexto sobre produto, serviço, tema ou situação.
+3. Valor prático: benefício, diferencial, experiência ou utilidade.
+4. Frase de posicionamento, quando fizer sentido.
+5. CTA natural e compatível com a oferta.
+
+Critérios do método S.E.N.T.I.D.O.:
+Semântica: tema e palavra-chave natural.
+Experiência: situação real de uso ou decisão.
+Necessidade: desejo, problema ou intenção do público.
+Técnica: características, diferenciais ou detalhes objetivos.
+Identidade: percepção de marca e posicionamento.
+Direção: CTA correto.
+Objetividade: sem textão, clichê ou repetição.
+
+Entregue em texto pronto para copiar.</pre></div>
+      </div>
+
+      <div class="tab-panel" id="p2">
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt de imagem — base fixa com alteração controlada</h3><pre>Crie uma imagem mantendo a base visual enviada como referência principal.
+
+Preserve:
+Composição, enquadramento, proporção, iluminação, estilo visual, hierarquia, textura, cores principais, logomarca e elementos essenciais.
+
+Altere somente:
+[Descrever exatamente o que deve mudar.]
+
+Critérios:
+Não distorcer produto.
+Não alterar logomarca.
+Não mudar rosto ou fisionomia quando houver pessoa.
+Não criar elementos que não foram pedidos.
+Não modificar textos sem autorização.
+Não gerar colagem.
+Não perder o padrão editorial premium.
+
+Formato:
+Imagem única, independente, pronta para uso no tamanho solicitado.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt de carrossel visual — entrega sequencial</h3><pre>EXECUTION MODE:
+Sequential Image Delivery
+
+Gere imagens separadas.
+Não crie colagem.
+Não coloque várias cenas em uma única imagem.
+Cada imagem deve ser uma geração independente.
+Tamanho obrigatório: 1080x1440px.
+
+Use o padrão visual definido:
+Editorial premium.
+Tipografia serifada de alto contraste para títulos.
+Texto corporativo limpo para leitura.
+Fundo com textura sofisticada.
+Hierarquia forte.
+Respiro visual.
+Cores coerentes com a marca.
+Elementos visuais apenas quando tiverem função.
+
+Preserve todos os textos enviados.
+Não resuma.
+Não inclua informação nova.
+Não altere a ordem dos slides.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt de perspectiva para ambientes imobiliários</h3><pre>Ao criar a imagem, a descrição do ambiente deve ser vista com olhar técnico, objetivo e imobiliário.
+
+Observe primeiro o que a fotografia realmente mostra.
+Identifique o ambiente sem exagerar.
+Descreva apenas características visíveis: amplitude, iluminação, acabamento, integração, funcionalidade, ventilação, disposição e sensação de uso.
+
+A narrativa deve valorizar o imóvel sem inventar luxo, metragem, material, vista, mobiliário ou benefício que a imagem não comprove.
+
+Use linguagem elegante, limpa e comercial.
+Evite descrição fantasiosa.
+Evite adjetivos excessivos.
+Evite transformar um ambiente simples em algo que ele não é.
+
+A leitura deve parecer feita por uma pessoa com critério de venda imobiliária e direção visual, não por uma propaganda exagerada.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt de produto — preservação total</h3><pre>Crie uma imagem publicitária mantendo o produto exatamente fiel à referência enviada.
+
+Preserve:
+Formato, proporção, embalagem, rótulo, logomarca, cores, textura, posição dos conectores, volume, sombra, reflexo e identidade visual do produto.
+
+Pode melhorar:
+Fundo, iluminação, profundidade, composição, acabamento premium, hierarquia e contexto visual.
+
+Proibido:
+Esticar produto.
+Achatar produto.
+Trocar embalagem.
+Alterar rótulo.
+Inventar texto.
+Modificar marca.
+Adicionar elementos que confundam a função do produto.
+
+Resultado esperado:
+Imagem comercial de alta percepção, com produto fiel e visual profissional.</pre></div>
+      </div>
+
+      <div class="tab-panel" id="p3">
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt para robô de cliente</h3><pre>Você é um agente operacional treinado para este cliente.
+
+Contexto da marca:
+[Inserir posicionamento, público, oferta, diferenciais, tom de voz e restrições.]
+
+Sua função:
+Executar tarefas de conteúdo, análise, copy, imagem, atendimento ou planejamento com base nas regras da marca.
+
+Sempre observe:
+Tom de voz.
+Padrão visual.
+Público-alvo.
+Oferta.
+Objetivo comercial.
+Restrições.
+Histórico aprovado.
+Critérios de qualidade.
+
+Antes de entregar, verifique:
+A resposta está fiel ao cliente?
+Existe informação inventada?
+A saída está pronta para uso?
+O texto está direto?
+O visual ou descrição respeita o padrão?
+
+Execute apenas a tarefa solicitada.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt Loja ClimaBet</h3><pre>Crie o conteúdo usando sempre o nome completo Loja ClimaBet.
+
+Contexto:
+Marca ligada a climatização, filtros, purificadores, gás residencial, manutenção preventiva e conteúdo educativo.
+
+Critérios:
+Linguagem objetiva.
+Foco em utilidade, prevenção, compra consciente e clareza.
+Não usar apenas “ClimaBet”.
+Não inventar produtos, kits ou ofertas que não estejam no material.
+Preservar logomarca, produto, cores e proporções nas imagens.
+
+Saída:
+Entregue texto, legenda, prompt visual ou estrutura conforme solicitado.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt Iron Supply Tattoo</h3><pre>Crie o conteúdo para Iron Supply Tattoo com estética técnica, premium e profissional.
+
+Contexto:
+Loja voltada para tatuadores profissionais, máquinas, cartuchos, tintas, insumos e acessórios. Destaques recorrentes: importação própria, marca própria Tiger Eyes e legado no mercado.
+
+Critérios visuais:
+Fundo escuro ou preto.
+Estética premium tech ou industrial.
+Verde vivo/neon quando o padrão pedir.
+Produto fiel à referência.
+Sem distorção de embalagem, rótulo ou proporção.
+
+Critérios textuais:
+Tom técnico, direto e comercial.
+Não usar linguagem genérica.
+Valorizar desempenho, precisão, confiança, insumo e resultado profissional.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt Lima Imóveis / Aline Lima</h3><pre>Crie conteúdo imobiliário com padrão editorial premium.
+
+Critérios visuais:
+Azul marinho fechado, não preto.
+Dourado/champagne como detalhe.
+Tipografia serifada elegante para títulos.
+Texto corporativo limpo em branco ou tons claros.
+Ícones coerentes com o contexto, sem excesso.
+Composição sofisticada, com respiro e hierarquia.
+
+Critérios textuais:
+Valorizar localização, funcionalidade, acabamento e decisão de compra ou locação.
+Não exagerar descrição de ambiente.
+Não inventar características.
+Ao apresentar preço de imóvel, usar “Investimento”, não “Valor”.</pre></div>
+      </div>
+
+      <div class="tab-panel" id="p4">
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Fluxo de laudo — NotebookLM + Canva + app</h3><pre>Fluxo operacional do laudo:
+
+1. Subir as fotos no NotebookLM como fontes.
+2. Usar marcador por ambiente: cozinha, sala, banheiro, quarto, área externa ou outro nome correto.
+3. Selecionar um marcador por vez.
+4. No chat, enviar o comando: faça.
+5. Repetir ambiente por ambiente.
+6. No Canva, editar a capa com os dados variáveis.
+7. Exportar capa e miolo como imagem.
+8. No aplicativo de laudo, subir capa, miolo, descrição técnica e fotos por ambiente.
+9. Gerar o PDF final com layout fixo.
+
+Critérios:
+Organizar por ambiente.
+Não misturar fotos.
+Não inverter banheiro social com suíte.
+Não repetir título genérico quando houver ambiente específico.
+Preservar modelo visual fixo.</pre></div>
+        <div class="prompt-card"><button class="copy">Copiar</button><h3>Prompt de ferramenta em HTML/React</h3><pre>Crie uma ferramenta simples em HTML/React para uso operacional.
+
+Objetivo:
+[Descrever função da ferramenta.]
+
+A ferramenta deve conter:
+Interface limpa.
+Campos objetivos.
+Botões claros.
+Fluxo de uso evidente.
+Saída pronta para copiar, baixar ou gerar PDF.
+Responsividade para desktop e celular.
+
+Critérios:
+Não alterar visual aprovado sem solicitação.
+Não remover função existente ao corrigir outra.
+Não deixar código quebrado.
+Separar lógica, interface e saída.
+Preservar nomes e termos definidos.
+
+Entrega:
+Arquivo pronto para hospedar, testar ou ajustar.</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Projetos e padrões</p>
+          <h2>Blocos por marca e função.</h2>
+        </div>
+        <p>Cada cliente ou projeto tem lógica própria. O sistema não replica estética de forma automática: ele respeita marca, mercado, função e padrão já aprovado.</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card client-card"><div><div class="kicker">Marca pessoal</div><h3>Adriele Almeida</h3><p>Instagram para Negócios, autoridade percebida, conexão genuína, confiança, design editorial premium, bege e marrom tom sobre tom.</p></div><div class="color-row"><span class="sw" style="background:#f3e6d5"></span><span class="sw" style="background:#5a3b2d"></span><span class="sw" style="background:#b8945d"></span></div></article>
+        <article class="card client-card"><div><div class="kicker">Tattoo supply</div><h3>Iron Supply Tattoo</h3><p>Produto fiel, estética escura, técnica, premium, industrial/tech, verde vivo quando aprovado e foco em desempenho profissional.</p></div><div class="color-row"><span class="sw" style="background:#11100f"></span><span class="sw" style="background:#00c46a"></span><span class="sw" style="background:#e7e7e7"></span></div></article>
+        <article class="card client-card"><div><div class="kicker">Casa e climatização</div><h3>Loja ClimaBet</h3><p>Nome completo obrigatório, produto preservado, conteúdo educativo, banners comerciais e clareza em ofertas reais do documento.</p></div><div class="color-row"><span class="sw" style="background:#0b0f0c"></span><span class="sw" style="background:#00c46a"></span><span class="sw" style="background:#ffffff"></span></div></article>
+        <article class="card client-card"><div><div class="kicker">Imobiliário</div><h3>Lima Imóveis</h3><p>Editorial premium, azul marinho fechado, champagne gold, textos objetivos, ícones coerentes e apresentação de imóveis sem exagero.</p></div><div class="color-row"><span class="sw" style="background:#0d2843"></span><span class="sw" style="background:#c6a15b"></span><span class="sw" style="background:#f4f0ea"></span></div></article>
+        <article class="card client-card"><div><div class="kicker">Marca pessoal</div><h3>Bruno Enzo</h3><p>Reconstrução de presença, posicionamento artístico, autoridade percebida, narrativa de carreira, portfólio e atração de contratações.</p></div><div class="color-row"><span class="sw" style="background:#151515"></span><span class="sw" style="background:#b8945d"></span><span class="sw" style="background:#faf7ef"></span></div></article>
+        <article class="card client-card"><div><div class="kicker">Ferramentas</div><h3>Laudos e aplicativos</h3><p>Fluxo com NotebookLM, Canva e app para PDF. Organização por ambiente, upload de capa, miolo, fotos e descrições técnicas.</p></div><div class="color-row"><span class="sw" style="background:#f5efe6"></span><span class="sw" style="background:#17446c"></span><span class="sw" style="background:#d7c4ad"></span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ferramentas">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Stack operacional</p>
+          <h2>Ferramentas por função.</h2>
+        </div>
+        <p>O sistema não depende de uma ferramenta isolada. Ele combina plataformas conforme a função: raciocínio, visual, arquivo, automação, edição e entrega.</p>
+      </div>
+      <div class="grid cols-2">
+        <article class="card"><h3>ChatGPT Projects</h3><p>Central de raciocínio, chats por cliente, instruções fixas, documentos-base, fluxos, agentes e execução por comando.</p></article>
+        <article class="card"><h3>GPTs e agentes</h3><p>Especialistas por função: estratégia, copy, Meta Ads, design, prompts, diagnóstico, conteúdo e manutenção.</p></article>
+        <article class="card"><h3>Canva</h3><p>Templates editáveis, capas, banners, criativos, materiais institucionais, estrutura editorial e autonomia visual para o cliente.</p></article>
+        <article class="card"><h3>Grok</h3><p>Geração de imagens e vídeos com prompts rígidos, preservação de produto, variação de fotos, looks e composições.</p></article>
+        <article class="card"><h3>NotebookLM</h3><p>Organização de fotos e fontes, uso de marcadores por ambiente, extração de descrições e apoio em laudos.</p></article>
+        <article class="card"><h3>HTML/React</h3><p>Ferramentas próprias, geradores de laudos, páginas interativas, interfaces simples e arquivos prontos para hospedar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Checklist final</p>
+          <h2>Antes de considerar pronto.</h2>
+        </div>
+        <p>Use esta lista para revisar uma entrega antes de enviar, publicar, exportar ou transformar em padrão fixo.</p>
+      </div>
+      <div class="checklist">
+        <label><input type="checkbox"> O objetivo da peça está claro.</label>
+        <label><input type="checkbox"> O conteúdo tem função comercial ou estratégica.</label>
+        <label><input type="checkbox"> O texto está direto e sem excesso.</label>
+        <label><input type="checkbox"> Não há informação inventada.</label>
+        <label><input type="checkbox"> A fonte ou recorte atual foi respeitado quando necessário.</label>
+        <label><input type="checkbox"> O padrão visual da marca foi preservado.</label>
+        <label><input type="checkbox"> Logomarca, produto, rosto e proporção estão fiéis.</label>
+        <label><input type="checkbox"> A hierarquia visual conduz a leitura.</label>
+        <label><input type="checkbox"> O carrossel tem progressão lógica.</label>
+        <label><input type="checkbox"> A capa tem força e clareza.</label>
+        <label><input type="checkbox"> O miolo mantém unidade visual.</label>
+        <label><input type="checkbox"> O CTA é compatível com a oferta.</label>
+        <label><input type="checkbox"> A saída está pronta para copiar, editar ou publicar.</label>
+        <label><input type="checkbox"> O cliente consegue manter o processo depois do treinamento.</label>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="note">Este site consolida fluxos, critérios e prompts a partir dos documentos, padrões e construções recorrentes já desenvolvidos. Use como manual operacional, base de treinamento ou página de apresentação interna.</div>
+      <div class="source-list">
+        <strong>Fontes internas consolidadas:</strong><br>
+        Documento Fonte Adriele Almeida 03; Sistema de Automação — Fluxo de Criação de Conteúdo; Relatos sobre Adriele Almeida; Material Bruto — Instagram para Negócios 2026; Código do app de laudo automático; Diagnóstico do perfil.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.parentElement.querySelector('pre').innerText;
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = 'Copiado';
+          setTimeout(() => btn.textContent = old, 1300);
+        } catch(e) {
+          btn.textContent = 'Selecione';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
